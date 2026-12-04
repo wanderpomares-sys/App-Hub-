@@ -215,7 +215,8 @@ function telaApp(id){
   if(a.obs) caixa.appendChild(el('p',{class:'muted',text:a.obs}));
   var linha=el('div',{class:'row',style:'margin-top:10px;flex-wrap:wrap'});
   if(a.dominio) linha.appendChild(el('a',{class:'btn',href:'https://'+a.dominio,target:'_blank',rel:'noopener',text:'Abrir o app'}));
-  linha.appendChild(el('a',{class:'btn',href:'https://analytics.google.com/analytics/web/'+(a.prop?'#/p'+a.prop+'/reports/intelligenthome':''),target:'_blank',rel:'noopener',text:'Abrir o Google Analytics'}));
+  if(a.prop) linha.appendChild(el('a',{class:'btn',href:'https://analytics.google.com/analytics/web/#/p'+a.prop+'/reports/intelligenthome',target:'_blank',rel:'noopener',text:'Abrir o Google Analytics'}));
+  else linha.appendChild(el('button',{class:'btn',type:'button',text:'Google Analytics: não cadastrado',onclick:function(){ toast('Este app ainda não tem propriedade do Google Analytics cadastrada.'); }}));
   caixa.appendChild(linha);
   m.appendChild(caixa);
 
